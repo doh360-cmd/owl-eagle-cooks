@@ -1,0 +1,10 @@
+worker.js
+wrangler.toml
+schema.sql
+package.json
+README.md
+netlify.toml
+netlify/
+.git/
+node_modules/
+.assetsignore
