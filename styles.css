@@ -40,7 +40,9 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif;color:#4e2f1e}
 .clear-button{min-width:102px;border-radius:12px;font:700 17px 'Playfair Display',serif}
 nav{display:flex;gap:12px;flex-wrap:wrap;margin:23px 0 32px;position:relative;z-index:1}
 .chip{position:relative;border-radius:10px;padding:12px 20px;font:700 15px 'Playfair Display',serif;min-height:48px}
-.category-icon{display:inline-block;font-size:18px;line-height:1;margin-right:8px;vertical-align:-1px;color:#664323;text-shadow:0 1px #f8deb0}\n.chip.active .category-icon{color:#fff3c8}\n.chip:before{content:"";position:absolute;top:4px;left:8px;right:8px;height:2px;background:#f8dca6a8;border-radius:50%}
+.category-icon{display:inline-block;font-size:18px;line-height:1;margin-right:8px;vertical-align:-1px;color:#664323;text-shadow:0 1px #f8deb0}
+.chip.active .category-icon{color:#fff3c8}
+.chip:before{content:"";position:absolute;top:4px;left:8px;right:8px;height:2px;background:#f8dca6a8;border-radius:50%}
 .chip:after{content:"";position:absolute;top:-7px;left:50%;width:7px;height:7px;transform:translateX(-50%);border-radius:50%;background:#dfb46f;border:2px solid #704323;box-shadow:0 1px 2px #3b251c}
 .chip.active,.chip:hover{background:linear-gradient(180deg,#8d9b6b,#65754e 55%,#536440);color:#fff7de;border-color:#53603f;box-shadow:inset 0 2px 2px #dce5b5a0,inset 0 -3px 4px #34432e66,0 3px 0 #435033,0 5px 9px #5a351d22}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px;position:relative;z-index:1}
