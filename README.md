@@ -32,3 +32,4 @@ Photos are resized in the browser before saving, then stored with the recipe in 
 - Never put either secret in GitHub or browser code.
 - The old Netlify deployment remains separate and can be used as a fallback until the Cloudflare site has been tested.
 - Do not change your domain/DNS or delete the Netlify site until you are happy with the Cloudflare version.
+- 
