@@ -80,6 +80,11 @@ function validate(body) {
   };
 }
 
+async function ensureSchema(env) {
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS recipes (id TEXT PRIMARY KEY NOT NULL, recipe_json TEXT NOT NULL, created_at TEXT NOT NULL)").run();
+  await env.DB.prepare("CREATE INDEX IF NOT EXISTS recipes_created_at ON recipes(created_at)").run();
+}
+
 async function listRecipes(env) {
   const result = await env.DB.prepare("SELECT recipe_json FROM recipes ORDER BY created_at DESC").all();
   return (result.results || []).map(row => JSON.parse(row.recipe_json));
@@ -151,6 +156,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/api/")) {
       try {
+        await ensureSchema(env);
         return await handleApi(request, env, url.pathname);
       } catch (error) {
         return json({ error: error?.message || "Server error." }, 500);
