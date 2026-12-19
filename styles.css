@@ -39,11 +39,14 @@ h1,h2,h3{font-family:'Playfair Display',Georgia,serif;color:#4e2f1e}
 .wood-button,.chip{background:linear-gradient(180deg,#e7c894 0%,#d8b27b 100%);border:1px solid #9a7046;box-shadow:inset 0 1px 0 #fff8e7,0 2px 3px #5a351d18;color:#4b3321}
 .clear-button{min-width:92px;border-radius:9px;font:600 15px 'DM Sans',sans-serif}
 nav{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px;position:relative;z-index:1}
-.chip{position:relative;border-radius:8px;padding:10px 16px;font:600 14px 'DM Sans',sans-serif;min-height:40px}
-.category-icon{display:inline-block;font-size:18px;line-height:1;margin-right:8px;vertical-align:-1px;color:#664323;text-shadow:0 1px #f8deb0}
-.chip.active .category-icon{color:#fff3c8}
-.chip:before,.chip:after{content:none}
-.chip.active,.chip:hover{background:linear-gradient(180deg,#87936b,#6e7c55);color:#fff8e8;border-color:#64734d;box-shadow:inset 0 1px 0 #ffffff55,0 2px 4px #43503320}
+.chip{position:relative;isolation:isolate;border:2px solid #98663b;border-radius:13px 17px 12px 16px;padding:11px 18px;font:700 14px 'Playfair Display',Georgia,serif;letter-spacing:.1px;min-height:48px;color:#4b2d1b;background:linear-gradient(180deg,#f3d49a 0%,#e8bf7c 42%,#d9a763 100%);box-shadow:inset 0 2px 0 #fff1cf,inset 0 -3px 0 #b47a43,0 3px 0 #754a2b,0 5px 8px #57351e25;cursor:pointer;transition:transform .16s,filter .16s,box-shadow .16s}
+.chip:before{content:"";position:absolute;inset:4px;border:1px solid #bd8950;border-radius:9px 13px 8px 11px;opacity:.7;pointer-events:none;z-index:-1;background:repeating-linear-gradient(2deg,transparent 0 7px,#9a632b12 7px 8px)}
+.chip:after{content:"";position:absolute;left:9px;right:9px;top:5px;height:1px;background:#fff5d5a6;pointer-events:none}
+.category-icon{display:inline-block;font-size:19px;line-height:1;margin-right:8px;vertical-align:-2px;color:#71451f;text-shadow:0 1px #fff0c7}
+.chip.active .category-icon{color:#fff4cf}
+.chip:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:inset 0 2px 0 #fff1cf,inset 0 -3px 0 #b47a43,0 5px 0 #754a2b,0 8px 12px #57351e30}
+.chip.active{background:linear-gradient(180deg,#8c9a6b 0%,#78875c 48%,#64754b 100%);color:#fff8e8;border-color:#52643d;box-shadow:inset 0 2px 0 #ffffff65,inset 0 -3px 0 #4d6038,0 3px 0 #3f512e,0 5px 8px #43503330}
+.chip.active:before{border-color:#d6dcae}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px;position:relative;z-index:1}
 .card{background:linear-gradient(135deg,#fff8e9,#f7e9cf);border:1px solid #c69b6b;border-radius:13px;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 10px #52351e1a;position:relative}
 .card:hover{transform:translateY(-4px) rotate(-.25deg);box-shadow:0 10px 20px #52351e28}
