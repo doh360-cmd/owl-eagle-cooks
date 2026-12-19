@@ -11,15 +11,19 @@ A cozy, public family cookbook. Visitors can browse and search without signing i
 
 The recipe database starts empty. The old Netlify site and its backup are not changed.
 
-## One-time Cloudflare setup
-1. In the Cloudflare dashboard, open **Workers & Pages** and create a D1 database named **owl-eagle-cooks**.
-2. Open that D1 database, choose **Console**, paste the contents of `schema.sql`, and run it. This creates the recipes table.
-3. In the GitHub repository, open `wrangler.toml` on the `cloudflare-migration` branch. Replace `REPLACE_WITH_YOUR_D1_DATABASE_ID` with the database ID shown on the D1 database overview page, then save the file.
-4. In your Worker settings, open **Settings → Variables and Secrets** and add these as secrets:
+## First deployment
+1. In Cloudflare, connect this GitHub repository to a Worker and choose the **cloudflare-migration** branch.
+2. Keep the deploy command as `npx wrangler deploy`. No separate build command is needed.
+3. Deploy. The Wrangler configuration automatically provisions the D1 database named **owl-eagle-cooks** and connects it to the Worker.
+
+## Finish the database setup
+1. In the Cloudflare dashboard, open **Workers & Pages → D1 SQL Database** (or **D1** from the storage menu) and open **owl-eagle-cooks**.
+2. Choose **Console**. Paste the contents of `schema.sql` and run it. This creates the empty recipes table.
+3. Open **Workers & Pages**, select the **owl-eagle-cooks** Worker, then **Settings → Variables and Secrets**.
+4. Add these two values as **Secrets** (not plain text variables):
    - `ADMIN_PASSWORD`: your existing Kitchen keeper password.
    - `SESSION_SECRET`: a new, long random secret (at least 32 characters). Keep it private and do not reuse your admin password for this.
-5. Connect the Cloudflare Worker to this GitHub repository and select the `cloudflare-migration` branch. The build/deploy command is `npx wrangler deploy`. No build command is needed.
-6. Once the D1 database binding and both secrets are configured, deploy the Worker.
+5. Save and deploy the Worker again if Cloudflare asks you to.
 
 ## Photo handling
 Photos are resized in the browser before saving, then stored with the recipe in D1. Choose a clear photo; the app resizes it automatically.
