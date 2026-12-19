@@ -1,1 +1,8 @@
-{"name":"the-owl-and-eagle-cooks","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"netlify dev"},"dependencies":{"@netlify/blobs":"^8.1.0"},"devDependencies":{"netlify-cli":"^23.0.0"}}
+{
+  "name": "the-owl-and-eagle-cooks",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy" },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}
