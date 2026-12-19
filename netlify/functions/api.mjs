@@ -1,6 +1,6 @@
 import { getStore } from "@netlify/blobs";
 import crypto from "node:crypto";
-const store=getStore("owl-eagle-cooks"), COOKIE="owl_eagle_admin", DAY=86400000;
+const COOKIE="owl_eagle_admin", DAY=86400000;
 const json=(data,status=200,headers={})=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json","cache-control":"no-store",...headers}});
 const env=k=>{if(!process.env[k])throw Error(`${k} is not configured in Netlify environment variables.`);return process.env[k]};
 const sign=x=>crypto.createHmac("sha256",env("SESSION_SECRET")).update(x).digest("base64url");
@@ -11,9 +11,9 @@ function session(){let p=Buffer.from(JSON.stringify({exp:Date.now()+DAY})).toStr
 const clean=(v,n=250)=>typeof v==="string"?v.trim().slice(0,n):"";
 const arr=v=>Array.isArray(v)?v.map(x=>clean(x)).filter(Boolean).slice(0,100):[];
 function validate(b){let categories=["Main Dishes","Vegetarian Mains","Desserts","Goûter","Drinks"],title=clean(b.title,100),category=clean(b.category,40),ingredients=arr(b.ingredients),steps=arr(b.steps),photo=typeof b.photo==="string"&&b.photo.startsWith("data:image/")?b.photo:"";if(!title||!categories.includes(category)||!ingredients.length||!steps.length)throw Error("Add a title, valid category, ingredients and instructions.");if(photo.length>3000000)throw Error("Photo is too large; please use an image under 2 MB.");return {title,category,description:clean(b.description,300),ingredients,steps,keywords:arr(b.keywords),photo}}
-async function all(){return await store.get("recipes",{type:"json"})||[]}
-export default async req=>{let path=new URL(req.url).pathname.replace(/^\/\.netlify\/functions\/api\/?/,"").replace(/^\/api\/?/,""),method=req.method;try{
- if(path==="recipes"&&method==="GET")return json({recipes:await all()});
+async function all(store){return await store.get("recipes",{type:"json"})||[]}
+export default async req=>{const store=getStore("owl-eagle-cooks");let path=new URL(req.url).pathname.replace(/^\/\.netlify\/functions\/api\/?/,"").replace(/^\/api\/?/,""),method=req.method;try{
+ if(path==="recipes"&&method==="GET")return json({recipes:await all(store)});
  if(path==="login"&&method==="POST"){let b=await req.json(),a=Buffer.from(String(b.password||"")),e=Buffer.from(env("ADMIN_PASSWORD"));if(a.length!==e.length||!crypto.timingSafeEqual(a,e))return json({error:"Password does not match. Please try again."},401);return json({ok:true},200,{"set-cookie":session()})}
  if(path==="logout"&&method==="POST")return json({ok:true},200,{"set-cookie":clear});
  if(!authorized(req))return json({error:"Admin access required. Please unlock the kitchen first."},401);
