@@ -1,0 +1,24 @@
+name = "owl-eagle-cooks"
+main = "worker.js"
+compatibility_date = "2026-12-19"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+exclude = [
+  "/worker.js",
+  "/wrangler.toml",
+  "/schema.sql",
+  "/package.json",
+  "/README.md",
+  "/netlify.toml",
+  "/netlify/*",
+  "/.git/*",
+  "/node_modules/*"
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "owl-eagle-cooks"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
