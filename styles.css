@@ -104,3 +104,22 @@ dialog::backdrop{background:#2b211bb3;backdrop-filter:blur(3px)}
  dialog{padding:24px 16px}.detail-cols{grid-template-columns:1fr;gap:12px}
  footer{gap:9px;padding:20px 10px}footer p{font-size:15px}
 }
+
+/* Mossy woodland backdrop and hand-painted wooden category plaques */
+body.woodland{
+ background:
+  radial-gradient(ellipse at 12% 18%,rgba(226,224,184,.35),transparent 30%),
+  radial-gradient(ellipse at 88% 30%,rgba(106,126,77,.22),transparent 34%),
+  radial-gradient(ellipse at 45% 100%,rgba(81,103,61,.20),transparent 42%),
+  repeating-linear-gradient(118deg,rgba(255,255,255,.025) 0 2px,rgba(42,65,39,.025) 2px 5px),
+  #7d8960;
+}
+nav{gap:13px;margin:17px 0 24px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:10px 17px;border:2px solid #79502e;border-radius:8px 11px 9px 10px;background:repeating-linear-gradient(3deg,transparent 0 6px,rgba(105,65,32,.08) 6px 7px),linear-gradient(180deg,#f0d39d 0%,#dfb979 55%,#c99555 100%);box-shadow:inset 0 2px 0 #fff4d7,inset 0 -3px 0 rgba(112,67,34,.22),0 3px 0 #694326,0 5px 9px #2c38264a;color:#50341f;font:700 14px 'Playfair Display',Georgia,serif}
+.chip:before{inset:4px;border:1px solid rgba(120,76,39,.48);border-radius:5px 8px 6px 7px;background:repeating-linear-gradient(2deg,transparent 0 8px,rgba(96,61,31,.08) 8px 9px)}
+.chip:after{display:none}
+.category-icon{font-size:21px;margin:0;filter:saturate(.78);text-shadow:0 1px 0 #fff0c8}
+.chip:hover{transform:translateY(-2px) rotate(-.4deg);box-shadow:inset 0 2px 0 #fff4d7,0 5px 0 #694326,0 8px 12px #2c38264a}
+.chip.active{background:repeating-linear-gradient(3deg,transparent 0 6px,rgba(40,57,31,.09) 6px 7px),linear-gradient(180deg,#a5ad7c 0%,#879568 55%,#718153 100%);border-color:#4f613a;color:#fff9e8;box-shadow:inset 0 2px 0 #ffffff80,inset 0 -3px 0 #53663e,0 3px 0 #40512f,0 5px 9px #2c38264a}
+.chip.active:before{border-color:#e4e6c6}
+@media(max-width:750px){.chip{min-height:46px;padding:9px 13px}}
